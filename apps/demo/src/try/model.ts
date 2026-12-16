@@ -1,4 +1,5 @@
 // The bookshop scripts the model only. The SDK still runs each call, asks for approval and returns the tool result.
+
 import { isToolError } from '@tensorpass/aiconnect';
 import type { ChatRequest, ProviderSession, ToolCall } from '@tensorpass/aiconnect';
 import { SEARCH_BOOKS } from '../bookCatalog.ts';

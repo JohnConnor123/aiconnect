@@ -83,4 +83,6 @@ input {
   text-decoration: none;
 }
 
-.try-link:hover { background: #e4efe8; }
+.try-link:hover {
+  background: #e4efe8;
+}

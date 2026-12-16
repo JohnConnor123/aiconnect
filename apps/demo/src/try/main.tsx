@@ -1,4 +1,5 @@
 // The try page has its own entry point. It never creates a wallet client or reads the main demo's saved account.
+
 import { StrictMode, useEffect, useState } from 'react';
 import type { Locale } from '@tensorpass/aiconnect-react';
 import { createRoot } from 'react-dom/client';
@@ -50,11 +51,13 @@ function Choices({ send, lang }: Pick<Controls, 'send'> & { lang: Locale }) {
     <>
       <h2>{shop.intro}</h2>
       {shop.suggestions.map((text, prompt) => (
-        <button className="suggestion" key={text} onClick={() => send({ prompt })}>
+        <button type="button" className="suggestion" key={text} onClick={() => send({ prompt })}>
           {text}<span aria-hidden="true">→</span>
         </button>
       ))}
-      <button className="fault" onClick={() => send({ prompt: 0, fail: true })}>{COPY[lang].fail}</button>
+      <button type="button" className="fault" onClick={() => send({ prompt: 0, fail: true })}>
+        {COPY[lang].fail}
+      </button>
     </>
   );
 }
@@ -92,16 +95,18 @@ function Turn({ visit, reset, send, lang }: Controls & { lang: Locale }) {
       {failure && <p role="alert">{failure === 'timeout' ? copy.error : copy.problem}</p>}
       <div className="actions">
         {decide && <>
-          <button className="primary" onClick={() => decide('approve')}>{copy.approve}</button>
-          <button onClick={() => decide('decline')}>{copy.decline}</button>
+          <button type="button" className="primary" onClick={() => decide('approve')}>{copy.approve}</button>
+          <button type="button" onClick={() => decide('decline')}>{copy.decline}</button>
         </>}
         {!busy && book && !failure && (
-          <button className="primary" onClick={() => send({ prompt, order: book })}>
+          <button type="button" className="primary" onClick={() => send({ prompt, order: book })}>
             {copy.order} <bdi>{book}</bdi>
           </button>
         )}
-        {failure === 'timeout' && <button className="primary" onClick={() => send({ prompt })}>{copy.retry}</button>}
-        {(!busy || !order) && <button onClick={reset}>{busy ? copy.stop : copy.reset}</button>}
+        {failure === 'timeout' && (
+          <button type="button" className="primary" onClick={() => send({ prompt })}>{copy.retry}</button>
+        )}
+        {(!busy || !order) && <button type="button" onClick={reset}>{busy ? copy.stop : copy.reset}</button>}
       </div>
     </>
   );

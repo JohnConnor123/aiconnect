@@ -1,4 +1,5 @@
 // The guided visit reuses the shop's three prompts and gives each a short, scripted reading note.
+
 import type { Locale } from '@tensorpass/aiconnect-react';
 
 export const COPY = {

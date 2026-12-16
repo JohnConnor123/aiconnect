@@ -1,4 +1,5 @@
 // Original jackets for the three books the shop recommends. The chosen book stays on the shelf as the chat runs.
+
 import { BOOKS } from '../bookCatalog.ts';
 
 const titles = ['Piranesi', 'Project Hail Mary', 'The Hobbit'];

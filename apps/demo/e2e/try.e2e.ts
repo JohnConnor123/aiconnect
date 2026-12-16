@@ -1,4 +1,5 @@
 // The local bookshop takes the same path with or without a signed-in account on the main demo.
+
 import { expect, test } from '@playwright/test';
 
 test('the bookshop offers a separate visit without an account', async ({ page }) => {
